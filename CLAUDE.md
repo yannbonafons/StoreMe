@@ -23,7 +23,30 @@ Example/StoreMeApp/         # Demo app (Xcode project via project.yml)
 
 ## Architecture
 
-TBD
+Facade pattern with `StoreMe<Key>` as the single public entry point.
+
+```
+StoreMe<Key: StorageKey>  (public actor — facade)
+  ├── JSONEncoder / JSONDecoder (encode/decode)
+  ├── Routes to backend via key.storageDestination
+  ├── UserDefaultsBackend  (internal struct — raw Data)
+  └── KeychainBackend      (internal struct — raw Data)
+```
+
+- `StoreMe` is the only actor — backends are `Sendable` structs (UserDefaults and Security are thread-safe)
+- Encode/decode happens in the facade; backends handle raw `Data` only
+- Generic keys: `StoreMe<Key>` constrains which keys are usable
+- Only the facade API is `public`, everything else is `internal`
+
+### Files
+
+| File | Role |
+|---|---|
+| `StorageKey.swift` | `StorageKey` protocol + `StorageDestination` enum |
+| `StorageError.swift` | `StorageError` enum |
+| `StoreMe.swift` | Public facade actor |
+| `UserDefaultsBackend.swift` | Internal UserDefaults backend (raw Data) |
+| `KeychainBackend.swift` | Internal Keychain backend (raw Data) |
 
 ### Access Control Convention
 
