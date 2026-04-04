@@ -1,29 +1,30 @@
 //
 //  StorageError.swift
-//  UserDefaultsStorage
-//
-//  Created by Yann Bonafons on 23/02/2026.
+//  StoreMe
 //
 
 import Foundation
+import Security
 
-// MARK: - Storage Error
+// MARK: - StorageError
 
-extension UserDefaultsStorage {
-    public enum StorageError: LocalizedError {
-        case noDataFound(key: String)
-        case encodingFailed(Error)
-        case decodingFailed(Error)
-        
-        public var errorDescription: String? {
-            switch self {
-            case .noDataFound(let key):
-                return "No data found for key: \(key)"
-            case .encodingFailed(let error):
-                return "Encoding failed: \(error.localizedDescription)"
-            case .decodingFailed(let error):
-                return "Decoding failed: \(error.localizedDescription)"
-            }
+public enum StorageError: LocalizedError, Sendable {
+    case noDataFound(key: String)
+    case encodingFailed(String)
+    case decodingFailed(String)
+    case keychainError(status: Int32)
+
+    public var errorDescription: String? {
+        switch self {
+        case .noDataFound(let key):
+            return "No data found for key: \(key)"
+        case .encodingFailed(let description):
+            return "Encoding failed: \(description)"
+        case .decodingFailed(let description):
+            return "Decoding failed: \(description)"
+        case .keychainError(let status):
+            let message = SecCopyErrorMessageString(status, nil) as String? ?? "Unknown error"
+            return "Keychain error: \(message) (status: \(status))"
         }
     }
 }
