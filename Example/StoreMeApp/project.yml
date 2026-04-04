@@ -1,0 +1,22 @@
+name: StoreMeApp
+options:
+  bundleIdPrefix: com.example
+targets:
+  StoreMeApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      PRODUCT_BUNDLE_IDENTIFIER: com.yannbonafons.StoreMe
+      SWIFT_VERSION: "6.3"
+      SWIFT_STRICT_CONCURRENCY: complete
+      SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+      SWIFT_APPROACHABLE_CONCURRENCY: YES
+    sources:
+      - Sources
+    dependencies:
+      - package: StoreMe
+packages:
+  StoreMe:
+    path: ../../../StoreMe
